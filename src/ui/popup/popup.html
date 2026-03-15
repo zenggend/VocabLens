@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VocabLens</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <div class="popup-frame">
+        <section class="hero-card">
+          <div class="hero-copy">
+            <div class="eyebrow">VocabLens</div>
+            <h1>Context words, calmer deck</h1>
+            <p>Save live vocabulary from any page, keep whole phrases intact, and scan images when text is baked into graphics.</p>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-pill">
+              <span class="stat-label">Visible</span>
+              <strong id="visible-count">0</strong>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Repeats</span>
+              <strong id="repeat-count">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="quick-tip">
+          <strong>Image translation</strong>
+          <p>Right-click any image and choose <span>Scan image with VocabLens (OCR)</span>.</p>
+        </section>
+
+        <section class="control-panel">
+          <div class="tabs" role="tablist" aria-label="Vocabulary tabs">
+            <button type="button" class="tab-button is-active" data-tab="words">Words</button>
+            <button type="button" class="tab-button" data-tab="phrases">Phrases</button>
+          </div>
+          <div class="toolbar">
+            <input id="search" class="search-input" type="search" placeholder="Search text or translation">
+            <select id="sort" class="sort-select">
+              <option value="recent">Recent</option>
+              <option value="frequency">Frequency</option>
+              <option value="alpha">A-Z</option>
+            </select>
+          </div>
+          <div class="toolbar toolbar-actions">
+            <button type="button" class="ghost-button" id="open-settings">Settings</button>
+            <button type="button" class="ghost-button" id="open-library">Open deck</button>
+            <button type="button" class="danger-button" id="clear-all">Clear all</button>
+          </div>
+        </section>
+
+        <section class="list-panel">
+          <div class="panel-head">
+            <div>
+              <div class="eyebrow">Deck</div>
+              <h2 id="list-title">Words</h2>
+            </div>
+            <div class="status-line" id="status-line"></div>
+          </div>
+          <div id="list" class="list" aria-live="polite"></div>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

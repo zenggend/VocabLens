@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VocabLens Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="options-shell">
+      <section class="page-hero">
+        <div>
+          <div class="eyebrow">VocabLens</div>
+          <h1>Dark, calm controls for fast reading and image translation</h1>
+          <p>All saved words, full phrases, translations, and OCR settings stay local in your browser profile.</p>
+        </div>
+        <div class="hero-side">
+          <div class="save-state" id="save-state">Saved locally</div>
+          <div class="hero-actions">
+            <button type="button" class="ghost-button" id="reset-settings">Reset defaults</button>
+            <button type="button" class="primary-button" id="save-settings">Save settings</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-grid">
+        <article class="settings-card settings-card--selection">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Overlay behavior</div>
+              <h2>Selection actions</h2>
+            </div>
+          </div>
+          <label class="toggle-row">
+            <span>
+              <strong>Show overlay</strong>
+              <small>Display the floating panel when text is selected.</small>
+            </span>
+            <input id="showOverlay" type="checkbox">
+          </label>
+          <label class="toggle-row">
+            <span>
+              <strong>Auto-translate</strong>
+              <small>Translate immediately after selection without extra clicks.</small>
+            </span>
+            <input id="autoTranslate" type="checkbox">
+          </label>
+          <p class="card-note">
+            Keep this on for instant results, or turn it off if you prefer to open the panel first and translate manually.
+          </p>
+        </article>
+
+        <article class="settings-card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Languages</div>
+              <h2>Translation direction</h2>
+            </div>
+          </div>
+          <label class="field">
+            <span>Source language</span>
+            <select id="sourceLang"></select>
+          </label>
+          <label class="field">
+            <span>Target language</span>
+            <select id="targetLang"></select>
+          </label>
+        </article>
+
+        <article class="settings-card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">Image translation</div>
+              <h2>How to translate an image</h2>
+            </div>
+          </div>
+          <ol class="steps-list">
+            <li>Right-click any image on a page.</li>
+            <li>Choose <strong>Scan image with VocabLens (OCR)</strong>.</li>
+            <li>Wait for the OCR overlay and translation preview.</li>
+            <li>Select a word inside OCR text if you want to save only that word.</li>
+          </ol>
+        </article>
+
+        <article class="settings-card">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">OCR</div>
+              <h2>Image text scanning</h2>
+            </div>
+            <a class="inline-link" href="https://ocr.space/OCRAPI" target="_blank" rel="noreferrer">Get OCR.space key</a>
+          </div>
+          <label class="field">
+            <span>OCR API key</span>
+            <input id="ocrApiKey" type="password" autocomplete="off" placeholder="Paste your OCR.space key">
+          </label>
+          <p class="card-note">
+            OCR image scanning is currently tuned for <strong>English text only</strong>. OCR requests are sent only when you manually choose "Scan image with VocabLens (OCR)" from an image context menu.
+          </p>
+        </article>
+
+        <article class="settings-card settings-card--key-guide">
+          <div class="card-head">
+            <div>
+              <div class="eyebrow">OCR key help</div>
+              <h2>How to get your OCR key</h2>
+            </div>
+          </div>
+          <ol class="steps-list">
+            <li>Open <a class="inline-link" href="https://ocr.space/OCRAPI" target="_blank" rel="noreferrer">OCR.space OCR API</a>.</li>
+            <li>Create a free account or sign in.</li>
+            <li>Copy the API key shown in your dashboard.</li>
+            <li>Paste it into the OCR API key field and save settings.</li>
+          </ol>
+          <p class="card-note">
+            The key is stored only inside your local browser profile and is used only when you manually scan an image.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

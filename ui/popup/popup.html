@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VocabLens</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="nav">
+      <button class="tab-btn active" data-tab="word">Words</button>
+      <button class="tab-btn" data-tab="phrase">Phrases</button>
+    </div>
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search..." />
+      <select id="sort">
+        <option value="frequency">Frequency</option>
+        <option value="recent" selected>Recent</option>
+        <option value="az">A-Z</option>
+      </select>
+    </div>
+    <div id="list" class="list"></div>
+    <div class="footer">
+      <button id="export-csv">Export CSV</button>
+      <button id="clear-all">Clear All</button>
+    </div>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>VocabLens Options</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <h1>VocabLens Settings</h1>
+    <section>
+      <h2>Overlay Behaviour</h2>
+      <label><input type="checkbox" id="showOverlay"> Show overlay on selection</label><br>
+      <label><input type="checkbox" id="autoTranslate"> Auto translate selection</label>
+    </section>
+    <section>
+      <h2>Languages</h2>
+      <label>Source language:
+        <select id="sourceLang"></select>
+      </label><br>
+      <label>Target language:
+        <select id="targetLang"></select>
+      </label>
+    </section>
+    <section>
+      <h2>Advanced</h2>
+      <label><input type="checkbox" id="saveNgramsForPhrases"> Save n-grams for phrases</label>
+    </section>
+    <section>
+      <h2>OCR</h2>
+      <label>OCR API Key:<br><input type="text" id="ocrApiKey" placeholder="Enter your OCR.space API key"></label><br>
+      <label>OCR Language:<br><input type="text" id="ocrLang" placeholder="eng"></label>
+      <p class="hint">To obtain a free API key, visit <a href="https://ocr.space/OCRAPI" target="_blank">ocr.space</a>.</p>
+    </section>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

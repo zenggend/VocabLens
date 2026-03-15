@@ -1,0 +1,16 @@
+/* Styles for VocabLens overlay */
+#vocab-lens-overlay button {
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 4px;
+  font-size: 12px;
+}
+#vocab-lens-overlay button:disabled {
+  background: #aaa;
+  cursor: default;
+}
+#vocab-lens-overlay button:hover:not(:disabled) {
+  background: #0056b3;
+}

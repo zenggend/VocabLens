@@ -1,0 +1,270 @@
+#vl-overlay-root {
+  all: initial;
+  position: fixed;
+  z-index: 2147483647;
+  width: min(396px, calc(100vw - 28px));
+  color: #edf4ff;
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", "Trebuchet MS", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#vl-overlay-root[hidden] {
+  display: none;
+}
+
+#vl-overlay-root .vl-shell,
+#vl-overlay-root .vl-shell * {
+  box-sizing: border-box;
+}
+
+#vl-overlay-root .vl-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: min(86vh, calc(100vh - 24px));
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at top right, rgba(83, 213, 184, 0.14), transparent 26%),
+    radial-gradient(circle at top left, rgba(244, 174, 114, 0.14), transparent 34%),
+    linear-gradient(180deg, rgba(8, 17, 31, 0.98), rgba(11, 23, 41, 0.98));
+  box-shadow:
+    0 28px 72px rgba(2, 8, 23, 0.54),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+}
+
+#vl-overlay-root .vl-body {
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: 4px;
+}
+
+#vl-overlay-root .vl-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 10px;
+  cursor: grab;
+}
+
+#vl-overlay-root .vl-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6be1c6;
+}
+
+#vl-overlay-root .vl-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+#vl-overlay-root .vl-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #f8fbff;
+}
+
+#vl-overlay-root .vl-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(244, 174, 114, 0.16);
+  color: #ffd5af;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+#vl-overlay-root .vl-icon-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #edf4ff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#vl-overlay-root .vl-section {
+  padding: 0 18px 14px;
+}
+
+#vl-overlay-root .vl-section-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8ea5c7;
+  margin-bottom: 8px;
+}
+
+#vl-overlay-root .vl-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+#vl-overlay-root .vl-inline-note {
+  font-size: 12px;
+  color: #9db0cc;
+  line-height: 1.5;
+}
+
+#vl-overlay-root .vl-source-card,
+#vl-overlay-root .vl-translation-card,
+#vl-overlay-root .vl-ocr-card,
+#vl-overlay-root .vl-selection-card {
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 14px;
+}
+
+#vl-overlay-root .vl-source-card {
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(83, 213, 184, 0.05));
+}
+
+#vl-overlay-root .vl-source-text,
+#vl-overlay-root .vl-translation-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #eef5ff;
+}
+
+#vl-overlay-root .vl-translation-card {
+  min-height: 96px;
+}
+
+#vl-overlay-root .vl-translation-text mark {
+  background: rgba(83, 213, 184, 0.2);
+  color: inherit;
+  border-radius: 6px;
+  padding: 0 2px;
+}
+
+#vl-overlay-root .vl-error {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 143, 143, 0.08);
+  color: #ffb0b0;
+}
+
+#vl-overlay-root .vl-spinner {
+  width: 18px;
+  height: 18px;
+  margin-bottom: 10px;
+  border: 2px solid rgba(83, 213, 184, 0.14);
+  border-radius: 999px;
+  border-top-color: #53d5b8;
+  animation: vl-spin 0.85s linear infinite;
+}
+
+@keyframes vl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#vl-overlay-root .vl-ocr-card {
+  max-height: 220px;
+  overflow: auto;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+#vl-overlay-root .vl-ocr-line + .vl-ocr-line {
+  margin-top: 8px;
+}
+
+#vl-overlay-root .vl-ocr-token {
+  display: inline;
+  color: #eef5ff;
+}
+
+#vl-overlay-root .vl-selection-card {
+  margin-top: 12px;
+  background: linear-gradient(180deg, rgba(83, 213, 184, 0.08), rgba(255, 255, 255, 0.04));
+}
+
+#vl-overlay-root .vl-selection-original {
+  margin-bottom: 6px;
+  color: #bfd1ea;
+}
+
+#vl-overlay-root .vl-selection-translation {
+  margin-bottom: 6px;
+  font-weight: 800;
+  color: #f8fbff;
+}
+
+#vl-overlay-root .vl-footer {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding: 14px 18px 18px;
+  background:
+    linear-gradient(180deg, rgba(8, 17, 31, 0.94), rgba(8, 17, 31, 1));
+}
+
+#vl-overlay-root .vl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#vl-overlay-root .vl-button {
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #edf4ff;
+  cursor: pointer;
+  font: inherit;
+}
+
+#vl-overlay-root .vl-button:hover:not(:disabled),
+#vl-overlay-root .vl-icon-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+#vl-overlay-root .vl-button:disabled {
+  opacity: 0.58;
+  cursor: default;
+}
+
+#vl-overlay-root .vl-button-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2db8a2, #53d5b8);
+  color: #07111f;
+  font-weight: 800;
+}
+
+#vl-overlay-root .vl-status {
+  min-height: 18px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #7ce3cd;
+}
+
+#vl-overlay-root .vl-status[data-tone="error"] {
+  color: #ffb0b0;
+}
+
+#vl-overlay-root .vl-status[data-tone="info"] {
+  color: #dbe7f8;
+}
+
+#vl-overlay-root .vl-hidden {
+  display: none !important;
+}

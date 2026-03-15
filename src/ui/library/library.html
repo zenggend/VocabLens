@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VocabLens Deck</title>
+    <link rel="stylesheet" href="library.css">
+  </head>
+  <body>
+    <main class="library-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">VocabLens</div>
+          <h1>Deck view for everything you save</h1>
+          <p>Browse words and phrases in one calm page, switch filters instantly, and keep the whole collection readable.</p>
+        </div>
+        <div class="hero-side">
+          <div class="hero-stats">
+            <article class="stat-card">
+              <span class="stat-label">Visible</span>
+              <strong id="visible-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Words</span>
+              <strong id="word-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-label">Phrases</span>
+              <strong id="phrase-count">0</strong>
+            </article>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="ghost-button" id="open-settings">Settings</button>
+            <button type="button" class="ghost-button" id="refresh-library">Refresh</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="control-panel">
+        <div class="filter-tabs" role="tablist" aria-label="Dictionary filters">
+          <button type="button" class="filter-button is-active" data-filter="all">All</button>
+          <button type="button" class="filter-button" data-filter="words">Words</button>
+          <button type="button" class="filter-button" data-filter="phrases">Phrases</button>
+        </div>
+        <div class="control-grid">
+          <input id="search" class="search-input" type="search" placeholder="Search text or translation">
+          <select id="sort" class="sort-select">
+            <option value="recent">Recent</option>
+            <option value="frequency">Frequency</option>
+            <option value="alpha-asc">A-Z</option>
+            <option value="alpha-desc">Z-A</option>
+          </select>
+        </div>
+        <div class="status-line" id="status-line"></div>
+      </section>
+
+      <section class="list-panel">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">Library</div>
+            <h2 id="list-title">All saved entries</h2>
+          </div>
+        </div>
+        <div id="list" class="list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="library.js"></script>
+  </body>
+</html>
